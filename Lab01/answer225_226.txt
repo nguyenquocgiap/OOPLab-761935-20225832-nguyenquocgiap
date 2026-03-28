@@ -1,0 +1,16 @@
+câu hỏi 6.1
+
+-What happens if users choose “Cancel”? 
+Nếu người dùng chọn "Cancel" (hoặc bấm dấu X để đóng hộp thoại),
+ chương trình vẫn sẽ in ra thông báo: "You've chosen: No"
+
+-How to customize the options to users, e.g. only two options: “Yes” and “No”, OR “I do” 
+and “I don’t” (Suggestion: Use Javadocs or using Eclipse/Netbean IDE help).  
+
+Trường hợp 1: Chỉ hiển thị 2 nút "Yes" và "No" (bỏ nút Cancel)
+ cần thêm tham số optionType là JOptionPane.YES_NO_OPTION vào phương thức showConfirmDialog.
+
+Trường hợp 2: Tùy chỉnh chữ trên nút thành "I do" và "I don't"
+dùng phương thức  showOptionDialog,
+ cho phép truyền vào một mảng chứa tên các nút muốn tạo.
+
