@@ -1,0 +1,9 @@
+Câu hỏi:(viettrans)"Nếu bạn tạo một hàm khởi tạo để build một DVD bằng title (kiểu String), 
+sau đó tạo thêm một hàm khởi tạo nữa để build DVD bằng category (cũng kiểu String). 
+JAVA có cho phép bạn làm điều này không?"
+
+Không 
+Lý do là vì Java phân biệt các hàm nạp chồng (Overloading) thông qua số lượng và 
+kiểu dữ liệu của tham số truyền vào chứ không phân biệt qua tên biến. 
+Cả title và category đều là 1 tham số kiểu String, nên Java sẽ báo lỗi trùng lặp 
+chữ ký phương thức (Duplicate method).
