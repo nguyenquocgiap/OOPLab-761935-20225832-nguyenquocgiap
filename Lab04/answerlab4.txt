@@ -1,0 +1,19 @@
+1. Compare the top-level containers in Swing and AWT:
+- Trong AWT: Container cấp cao nhất là `Frame`. Các thành phần (components) có thể được thêm trực tiếp vào `Frame` thông qua phương thức `add()`.
+- Trong Swing: Container cấp cao nhất là `JFrame`. Bạn không thể thêm trực tiếp các thành phần vào `JFrame` mà bắt buộc phải
+ thêm vào phần nội dung (content pane) của nó thông qua phương thức `getContentPane().add()`.
+
+2. Compare the class name of components in AWT and the corresponding class's name in Swing:
+- Các thành phần của AWT thường có tên chuẩn như `Label`, `TextField`, và `Button`.
+- Các thành phần của Swing thường có tên giống hệt nhưng được thêm tiền tố là chữ 'J' ở đầu, ví dụ như `JLabel`, `JTextField`, và `JButton`.
+
+3. Compare the event-handling of Swing and AWT applications:
+- Cơ chế xử lý sự kiện về cơ bản là giống hệt nhau ở cả Swing và AWT. 
+Cả hai đều sử dụng chung các giao diện lắng nghe sự kiện (ví dụ: `ActionListener`) và các lớp sự kiện 
+(ví dụ: `ActionEvent`) từ package `java.awt.event` để xử lý tương tác của người dùng.
+
+4. The resulting appearances of the applications developed using Swing and AWT:
+- AWT: Sử dụng các thành phần "nặng" (heavyweight), nghĩa là nó phụ thuộc vào giao diện đồ họa gốc của hệ điều hành. 
+Do đó, một ứng dụng AWT sẽ trông khác nhau tùy thuộc vào việc nó chạy trên hệ điều hành Windows, macOS hay Linux.
+- Swing: Sử dụng các thành phần "nhẹ" (lightweight) (chủ yếu được lập trình hoàn toàn bằng Java). 
+Swing tự vẽ các thành phần của chính nó, giúp ứng dụng giữ được giao diện (look and feel) đồng nhất trên tất cả các nền tảng hệ điều hành.
