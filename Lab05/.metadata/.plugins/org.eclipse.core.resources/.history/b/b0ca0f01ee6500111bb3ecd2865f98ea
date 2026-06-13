@@ -1,0 +1,15 @@
+package hust.soict.hedspi.aims.screen.customer.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.layout.GridPane;
+
+public class ViewStoreController {
+
+    @FXML
+    private GridPane gridPane;
+
+    @FXML
+    public void initialize() {
+
+    }
+}

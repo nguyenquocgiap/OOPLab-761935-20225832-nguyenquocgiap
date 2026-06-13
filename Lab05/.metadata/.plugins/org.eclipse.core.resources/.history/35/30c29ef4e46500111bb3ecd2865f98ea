@@ -1,0 +1,20 @@
+package hust.soict.dsai.aims.screen.customer.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+
+public class ItemController {
+
+    @FXML
+    private Label lblTitle;
+
+    @FXML
+    private Label lblCost;
+
+    @FXML
+    private Button btnAddToCart;
+
+    @FXML
+    private Button btnPlay;
+}

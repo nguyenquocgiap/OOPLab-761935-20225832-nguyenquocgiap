@@ -1,0 +1,12 @@
+Question (Section 11): The Aims class must be updated to handle any exceptions generated when the play() methods are called.
+ What happens when you don't update for them to catch?
+
+-Do lớp PlayerException do chúng ta tự định nghĩa được kế thừa trực tiếp từ lớp java.lang.Exception, 
+nên nó được phân loại là một Checked Exception
+
+-Theo luật của Java, khi gọi đến một phương thức có ném ra Checked Exception (như phương thức play()),
+ lập trình viên bắt buộc phải xử lý nó bằng cách đặt lệnh gọi trong khối try-catch hoặc thêm từ khóa throws ở chữ ký phương thức gọi.
+
+Nếu chúng ta không cập nhật mã nguồn để bắt (catch) ngoại lệ này trong hàm main() của lớp Aims, 
+trình biên dịch (Compiler) của Java sẽ lập tức báo lỗi (lỗi "Unhandled exception type PlayerException").
+ Chương trình sẽ bị lỗi ngay từ bước biên dịch (Compile-time error) và hoàn toàn không thể chạy được ứng dụng.

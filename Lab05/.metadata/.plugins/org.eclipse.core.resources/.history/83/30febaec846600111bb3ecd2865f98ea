@@ -1,0 +1,69 @@
+package hust.soict.hedspi.aims.screen.customer.controller;
+
+import hust.soict.hedspi.aims.store.Store;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
+
+import java.io.IOException;
+
+public class ViewStoreController {
+
+    @FXML
+    private GridPane gridPane;
+
+    private Store store; // Biến lưu trữ tham chiếu đến cửa hàng [cite: 950]
+
+    // Constructor nhận vào một đối tượng Store [cite: 951-953]
+    public ViewStoreController(Store store) {
+        this.store = store; // [cite: 952]
+    }
+
+    @FXML
+    public void initialize() { // [cite: 958]
+        // Đường dẫn đến file Item.fxml theo đúng cấu trúc package của dự án [cite: 959]
+        final String ITEM_FXML_FILE_PATH = "/hust/soict/hedspi/aims/screen/customer/view/Item.fxml";
+        int column = 0; // [cite: 959]
+        int row = 1; // [cite: 960]
+
+        // Duyệt qua danh sách các sản phẩm có trong Store [cite: 961]
+        for (int i = 0; i < store.getItemsInStore().size(); i++) { // [cite: 961]
+            try { // [cite: 962]
+                FXMLLoader fxmlLoader = new FXMLLoader(); // [cite: 993]
+                fxmlLoader.setLocation(getClass().getResource(ITEM_FXML_FILE_PATH)); // [cite: 994]
+                
+                // Khởi tạo ItemController mới cho từng thẻ sản phẩm [cite: 995-996]
+                ItemController itemController = new ItemController();
+                fxmlLoader.setController(itemController); // [cite: 996]
+                
+                AnchorPane anchorPane = fxmlLoader.load(); // [cite: 997-998]
+                
+                // Đổ dữ liệu sản phẩm tương ứng vào thẻ hiển thị [cite: 999]
+                itemController.setData(store.getItemsInStore().get(i)); // [cite: 999]
+
+                // Thuật toán sắp xếp ma trận lưới: Tối đa 3 cột trên một hàng [cite: 1000]
+                if (column == 3) { // [cite: 1000]
+                    column = 0; // [cite: 1002]
+                    row++; // [cite: 1003]
+                }
+
+                // Thêm thẻ sản phẩm vừa tạo vào lưới GridPane [cite: 1004]
+                gridPane.add(anchorPane, column++, row); // [cite: 1004]
+                GridPane.setMargin(anchorPane, new Insets(20, 10, 10, 10)); // [cite: 1005]
+                
+            } catch (IOException e) { // [cite: 1006]
+                e.printStackTrace(); // [cite: 1007]
+            }
+        }
+    }
+
+    // Phương thức xử lý sự kiện khi bấm nút View Cart [cite: 1403]
+    @FXML
+    void btnViewCartPressed(ActionEvent event) { // [cite: 1403]
+        System.out.println("View Cart button pressed!");
+        // Logic chuyển đổi qua lại giữa Store Screen và Cart Screen sẽ được hoàn thiện ở Mục 7 [cite: 1398]
+    }
+}

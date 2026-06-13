@@ -1,0 +1,6 @@
+#Mon Apr 06 23:38:04 ICT 2026
+__DEFAULT__=false
+expression=Package Presentation
+org.eclipse.help.ui.localSearch.master=true
+org.eclipse.sdk.Eclipse.master=true
+org.eclipse.sdk.Google.master=true

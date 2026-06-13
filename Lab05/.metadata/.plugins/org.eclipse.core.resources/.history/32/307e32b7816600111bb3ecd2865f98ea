@@ -1,0 +1,67 @@
+package hust.soict.hedspi.aims.screen.customer.controller;
+
+import hust.soict.hedspi.aims.cart.Cart;
+import hust.soict.hedspi.aims.store.Store;
+import hust.soict.hedspi.aims.media.Media;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+public class CartController {
+
+    private Cart cart; // [cite: 1216]
+    private Store store; // [cite: 1429]
+
+    @FXML private Button btnPlay;
+    @FXML private Button btnRemove;
+    @FXML private Button btnViewStore;
+    @FXML private TableColumn<Media, String> colMediaCategory;
+    @FXML private TableColumn<Media, Float> colMediaCost;
+    @FXML private TableColumn<Media, Integer> colMediaId;
+    @FXML private TableColumn<Media, String> colMediaTitle;
+    @FXML private Label costLabel;
+    @FXML private ToggleGroup filterCategory;
+    @FXML private TableView<Media> tblMedia;
+    @FXML private TextField tfFilter;
+
+    // Constructor nhận vào cả Store và Cart 
+    public CartController(Store store, Cart cart) {
+        this.store = store;
+        this.cart = cart;
+    }
+
+    @FXML
+    public void initialize() { // [cite: 1230]
+        // Thiết lập cấu hình để các cột tự động lấy dữ liệu từ object Media [cite: 1230-1244]
+        colMediaId.setCellValueFactory(new PropertyValueFactory<Media, Integer>("id"));
+        colMediaTitle.setCellValueFactory(new PropertyValueFactory<Media, String>("title"));
+        colMediaCategory.setCellValueFactory(new PropertyValueFactory<Media, String>("category"));
+        colMediaCost.setCellValueFactory(new PropertyValueFactory<Media, Float>("cost"));
+        
+        // Đổ dữ liệu từ Cart vào TableView [cite: 1245-1246]
+        if (cart.getItemsOrdered() != null) {
+            tblMedia.setItems(cart.getItemsOrdered());
+        }
+    }
+
+    @FXML
+    void btnPlayPressed(ActionEvent event) {
+        // Todo: Xử lý chạy đĩa
+    }
+
+    @FXML
+    void btnRemovePressed(ActionEvent event) {
+        // Todo: Xử lý xóa đĩa khỏi giỏ
+    }
+
+    @FXML
+    void btnViewStorePressed(ActionEvent event) {
+        // Todo: Xử lý quay lại màn hình Store
+    }
+}
